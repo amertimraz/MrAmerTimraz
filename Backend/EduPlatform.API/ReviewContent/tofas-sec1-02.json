@@ -1,0 +1,327 @@
+{
+ "title": "توفاس - الاختبار الثاني",
+ "stage": "Secondary1",
+ "order": 2,
+ "questions": [
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nاشتريتُ المزيد من التفاح\n8\n```",
+   "options": [
+    "```js\nlet apple = 3;\nconsole.log(apple);\nif {\n    apple = apple + 5;\n    console.log(\"اشتريتُ المزيد من التفاح\");\n}\n```",
+    "```js\nlet apple = 3;\nif {\n    apple = apple + 5;\n    console.log(\"اشتريتُ المزيد من التفاح\");\n}\nconsole.log(apple);\n```",
+    "```js\nlet apple = 3;\nif (apple < 5) {\n    apple = apple + 5;\n    console.log(\"اشتريتُ المزيد من التفاح\");\n}\nconsole.log(apple);\n```",
+    "```js\nlet apple = 3;\nconsole.log(apple);\nif (apple < 5) {\n    apple = apple + 5;\n    console.log(\"اشتريتُ المزيد من التفاح\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "if لازم بعدها شرط بين قوسين، و if { من غيره خطأ في الصياغة.",
+    "if من غير شرط بين قوسين، فالبرنامج مش هيشتغل أصلًا.",
+    "3 أصغر من 5 فالشرط متحقق: apple بقت 8، يطبع الجملة وبعدها 8.",
+    "الطباعة قبل الشرط، فهيطبع 3 الأول وبعدين الجملة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nليس لدينا ما يكفي.\n4\n```",
+   "options": [
+    "```js\nlet piece = 3;\nif (piece == 3) {\n    console.log(\"لدينا ما يكفي.\");\n} else {\n    console.log(\"ليس لدينا ما يكفي.\");\n    piece = piece + 1;\n}\nconsole.log(piece);\n```",
+    "```js\nlet piece = 3;\nconsole.log(piece);\nif (piece == 3) {\n    console.log(\"لدينا ما يكفي.\");\n} else {\n    console.log(\"ليس لدينا ما يكفي.\");\n    piece = piece + 1;\n}\n```",
+    "```js\nlet piece = 3;\nconsole.log(piece);\nif (piece > 3) {\n    console.log(\"لدينا ما يكفي.\");\n} else {\n    console.log(\"ليس لدينا ما يكفي.\");\n    piece = piece + 1;\n}\n```",
+    "```js\nlet piece = 3;\nif (piece > 3) {\n    console.log(\"لدينا ما يكفي.\");\n} else {\n    console.log(\"ليس لدينا ما يكفي.\");\n    piece = piece + 1;\n}\nconsole.log(piece);\n```"
+   ],
+   "answer": 3,
+   "explanations": [
+    "3 تساوي 3 فالشرط متحقق، فيطبع \"لدينا ما يكفي.\" وبعدها 3.",
+    "هيطبع 3 الأول، وبعدها \"لدينا ما يكفي.\"، والترتيب والكلام غلط.",
+    "الطباعة قبل الشرط، فهيطبع 3 الأول ومش هيطبع 4 خالص.",
+    "3 مش أكبر من 3 فيتنفذ else: يطبع الجملة، و piece بقت 4 وتتطبع."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nسوف تمطر بعد ظهر اليوم.\nيجب أن تحضر مظلة.\n```",
+   "options": [
+    "```js\n\"سوف تمطر بعد ظهر اليوم.\";\n\"يجب أن تحضر مظلة.\";\n```",
+    "```js\nconsole.log = \"سوف تمطر بعد ظهر اليوم.\"\nconsole.log = \"يجب أن تحضر مظلة.\"\n```",
+    "```js\nconsole.log(\"سوف تمطر بعد ظهر اليوم.\");\nconsole.log(\"يجب أن تحضر مظلة.\");\n```",
+    "```js\n(\"سوف تمطر بعد ظهر اليوم.\");\n(\"يجب أن تحضر مظلة.\");\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "نصوص مكتوبة من غير console.log، فمش هيظهر أي حاجة.",
+    "دي بتغيّر console.log نفسها بعلامة = ومش بتطبع حاجة.",
+    "console.log بيطبع كل نص في سطر لوحده بالترتيب.",
+    "الأقواس لوحدها مش بتطبع، لازم console.log قبلها."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\n10\n24\n```",
+   "options": [
+    "```js\nlet num1 = 6;\nlet num2 = 4;\nconsole.log(num1 + num2);\nconsole.log(num1 * num2);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 4;\nconsole.log(num1 + num2);\nconsole.log(num1 = num2);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 4;\nconsole.log(num1 - num2);\nconsole.log(num1 * num2);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 4;\nconsole.log(num1 - num2);\nconsole.log(num1 = num2);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "6 + 4 = 10 و 6 * 4 = 24.",
+    "num1 = num2 مش ضرب، دي بتدّي num1 قيمة num2 فيطبع 4.",
+    "num1 - num2 هيطبع 2 مش 10.",
+    "هيطبع 2 وبعدها 4: طرح، وبعده تعيين بعلامة = مش ضرب."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"تفاحة\"",
+   "options": [
+    "```js\nlet apple = \"تفاحة\";\nconsole.log(apple);\n```",
+    "```js\nlet apple == \"تفاحة\";\nconsole.log.apple;\n```",
+    "```js\nlet apple = \"تفاحة\";\nconsole.log.apple;\n```",
+    "```js\nlet apple == \"تفاحة\";\nconsole.log(apple);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "المتغير اتعرّف بعلامة = و console.log(apple) بيطبع قيمته.",
+    "تعريف المتغير بيكون بـ = مش ==، فده خطأ في الصياغة.",
+    "console.log.apple من غير أقواس مش بتطبع حاجة.",
+    "الطباعة صح، لكن let apple == خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"18\"",
+   "options": [
+    "```js\nlet num1 = 6;\nlet num2 = 12;\nnum1 + num2;\nconsole.log(num1);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 12;\nnum1(num1 + num2);\nconsole.log(num1);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 12;\nnum1 = num1 + num2\nconsole.log(num1);\n```",
+    "```js\nlet num1 = 6;\nlet num2 = 12;\nnum1 + num2 = num1\nconsole.log(num1);\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "الجمع اتحسب لكن متخزنش، فـ num1 فضلت 6.",
+    "num1 رقم مش دالة، فيحدث خطأ وقت التشغيل.",
+    "ناتج الجمع 6 + 12 اتخزن في num1 فيطبع 18.",
+    "مينفعش نحط عملية جمع على شمال علامة =، خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"800\"",
+   "options": [
+    "```js\nlet wallet = 1000;\nlet cost = 200;\nwallet = wallet - cost;\nconsole.log(wallet);\n```",
+    "```js\nlet wallet = 1000;\nlet cost = 200;\nwallet = wallet + cost;\nconsole.log(wallet);\n```",
+    "```js\nlet wallet = 1000;\nlet cost = 200;\nwallet - cost;\nconsole.log(wallet);\n```",
+    "```js\nlet wallet = 1000;\nlet cost = 200;\nwallet + cost;\nconsole.log(wallet);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "1000 - 200 = 800 واتخزنت في wallet.",
+    "ده جمع، فهيطبع 1200.",
+    "الطرح متخزنش في wallet، فهيطبع 1000.",
+    "الجمع متخزنش كمان، فهيطبع 1000."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"حان وقت الاستيقاظ.\"",
+   "options": [
+    "```js\nlet time = \"7:30\";\nif (time == \"7:30\") {\n    console.log(\"حان وقت الاستيقاظ.\");\n}\n```",
+    "```js\nlet time = \"7:30\";\nelse (time == \"7:30\") {\n    console.log(\"حان وقت الاستيقاظ.\");\n}\n```",
+    "```js\nlet time = \"7:30\";\ntime == \"7:30\" {\n    console.log(\"حان وقت الاستيقاظ.\");\n}\n```",
+    "```js\nlet time = \"7:30\";\nif {\n    console.log(\"حان وقت الاستيقاظ.\");\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "if بشرط بين قوسين، و == للمقارنة، والقيمتين متساويتين.",
+    "else مينفعش تيجي من غير if قبلها.",
+    "ناقص if قبل الشرط، فده خطأ في الصياغة.",
+    "if من غير شرط بين قوسين خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.\"",
+   "options": [
+    "```js\nlet ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee * people;\nif (total > 6000) {\n    console.log(\"أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.\");\n}\n```",
+    "```js\nlet ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee / people;\nif (total > 6000) {\n    console.log(\"أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.\");\n}\n```",
+    "```js\nlet ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee / people;\nelse (total > 6000) {\n    console.log(\"أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.\");\n}\n```",
+    "```js\nlet ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee * people;\nelse (total > 6000) {\n    console.log(\"أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.\");\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "2500 * 4 = 10000 وهي أكبر من 6000، فالرسالة تتطبع.",
+    "2500 / 4 = 625 وده مش أكبر من 6000، فمش هيظهر حاجة.",
+    "القسمة غلط، وكمان else من غير if خطأ في الصياغة.",
+    "الضرب صح، لكن else من غير if خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"الشحن مجاني عند شراء أربعة عناصر أو أكثر.\"",
+   "options": [
+    "```js\nlet products = 3;\nif (products > 3) {\n    console.log(\"الشحن مجاني.\");\n} if {\n    console.log(\"الشحن مجاني عند شراء أربعة عناصر أو أكثر.\");\n}\n```",
+    "```js\nlet products = 3;\nif (products > 3) {\n    console.log(\"الشحن مجاني.\");\n} else {\n    console.log(\"الشحن مجاني عند شراء أربعة عناصر أو أكثر.\");\n}\n```",
+    "```js\nlet products 3;\nif (products > 3) {\n    console.log(\"الشحن مجاني.\");\n} else {\n    console.log(\"الشحن مجاني عند شراء أربعة عناصر أو أكثر.\");\n}\n```",
+    "```js\nlet products 3;\nif (products > 3) {\n    console.log(\"الشحن مجاني.\");\n} if {\n    console.log(\"الشحن مجاني عند شراء أربعة عناصر أو أكثر.\");\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "if التانية من غير شرط بين قوسين، فده خطأ في الصياغة.",
+    "3 مش أكبر من 3 فيتنفذ else ويطبع الرسالة المطلوبة.",
+    "ناقص = في let products 3 فيحدث خطأ في الصياغة.",
+    "ناقص = في التعريف، وكمان if التانية من غير شرط."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nسنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\n10\n```",
+   "options": [
+    "```js\nlet dishes = 5;\nlet people = 10;\nif (dishes > people) {\n    console.log(\"هناك ما يكفي من الأطباق للجميع.\");\n} else {\n    console.log(\"سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\");\n    dishes = dishes + 5;\n}\nconsole.log(dishes);\n```",
+    "```js\nlet dishes = 5;\nlet people = 10;\nif (dishes > people) {\n    console.log(\"هناك ما يكفي من الأطباق للجميع.\");\n} else (dishes < people) {\n    console.log(\"سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\");\n    dishes = dishes + 5;\n}\nconsole.log(dishes);\n```",
+    "```js\nlet dishes = 5;\nlet people = 10;\nif (dishes > people) {\n    console.log(\"هناك ما يكفي من الأطباق للجميع.\");\n} else {\n    console.log(\"سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\");\n}\nconsole.log(dishes);\n```",
+    "```js\nlet dishes = 5;\nlet people = 10;\nif (dishes > people) {\n    console.log(\"هناك ما يكفي من الأطباق للجميع.\");\n} else (dishes < people) {\n    console.log(\"سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\");\n}\nconsole.log(dishes);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "5 مش أكبر من 10 فيتنفذ else: يطبع الرسالة و dishes بقت 10.",
+    "else مينفعش يتكتب بعدها شرط بين قوسين، خطأ في الصياغة.",
+    "مفيش سطر بيزوّد الأطباق، فهيطبع 5 مش 10.",
+    "خطأ في الصياغة بسبب الشرط بعد else، ومفيش زيادة للأطباق."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"فوز\"",
+   "options": [
+    "```js\nlet num = 1234;\nif (num == 1234) {\n    console.log(\"فوز\");\n} else {\n    console.log(\"خسارة\");\n}\n```",
+    "```js\nlet num = 1234;\nif (num == 1234) {\n    \"فوز\";\n} else {\n    \"خسارة\";\n}\n```",
+    "```js\nlet num = 1234;\nif (num < 1234) {\n    console.log(\"فوز\");\n} else {\n    console.log(\"خسارة\");\n}\n```",
+    "```js\nlet num = 1234;\nif (num < 1234) {\n    \"فوز\";\n} else {\n    \"خسارة\";\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "num تساوي 1234 فالشرط متحقق ويطبع \"فوز\".",
+    "الشرط صح لكن مفيش console.log، فمش هيظهر حاجة.",
+    "1234 مش أصغر من 1234، فهيتنفذ else ويطبع \"خسارة\".",
+    "الشرط غلط ومفيش console.log، فمش هيظهر حاجة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"نحن في نفس العمر.\"",
+   "options": [
+    "```js\nlet age1 = 21;\nlet age2 = 21;\nif (age1 == age2) {\n    console.log(\"نحن في نفس العمر.\");\n}\n```",
+    "```js\nlet age1 = 21;\nlet age2 = 21;\nif (age1 < age2) {\n    console.log(\"نحن في نفس العمر.\");\n}\n```",
+    "```js\nlet age1 21;\nlet age2 21;\nif (age1 == age2) {\n    console.log(\"نحن في نفس العمر.\");\n}\n```",
+    "```js\nlet age1 21;\nlet age2 21;\nif (age1 < age2) {\n    console.log(\"نحن في نفس العمر.\");\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "العمرين 21، فالشرط age1 == age2 متحقق وتتطبع الرسالة.",
+    "21 مش أصغر من 21، فمش هيظهر حاجة.",
+    "ناقص = في تعريف المتغيرين، خطأ في الصياغة.",
+    "ناقص = في التعريف، وكمان الشرط < مش هيتحقق."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"أنت لا تحتاج إلى مظلة.\"",
+   "options": [
+    "```js\nlet weather = \"مشمس\";\nif (weather == \"مطر\") {\n    console.log(\"سوف تحتاج إلى مظلة.\");\n} else {\n    console.log(\"أنت لا تحتاج إلى مظلة.\");\n}\n```",
+    "```js\nlet weather = \"مشمس\";\nif (weather == \"مطر\") {\n    console.log(\"سوف تحتاج إلى مظلة.\");\n} if {\n    console.log(\"أنت لا تحتاج إلى مظلة.\");\n}\n```",
+    "```js\nlet weather = \"مشمس\";\nif (weather = \"مطر\") {\n    console.log(\"سوف تحتاج إلى مظلة.\");\n} else {\n    console.log(\"أنت لا تحتاج إلى مظلة.\");\n}\n```",
+    "```js\nlet weather = \"مشمس\";\nif (weather = \"مطر\") {\n    console.log(\"سوف تحتاج إلى مظلة.\");\n} if {\n    console.log(\"أنت لا تحتاج إلى مظلة.\");\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "weather مش \"مطر\"، فيتنفذ else ويطبع الرسالة المطلوبة.",
+    "if التانية من غير شرط بين قوسين، خطأ في الصياغة.",
+    "علامة = بتدّي القيمة \"مطر\" مش بتقارن، فالشرط يتحقق ويطبع إنك محتاج مظلة.",
+    "if من غير شرط خطأ في الصياغة، وكمان = مش للمقارنة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"أنت تجاوزت الحد الأقصى للسرعة.\"",
+   "options": [
+    "```js\nlet speed = 60;\nlet limit = 50;\nif (speed < limit) {\n    console.log(\"أنت تجاوزت الحد الأقصى للسرعة.\");\n}\n```",
+    "```js\nlet speed = 60;\nlet limit = 50;\nif (speed > limit) {\n    console.log(\"أنت تجاوزت الحد الأقصى للسرعة.\");\n}\n```",
+    "```js\nlet speed = 60;\nlet limit = 50;\nif (speed > limit) {\n    \"أنت تجاوزت الحد الأقصى للسرعة.\";\n}\n```",
+    "```js\nlet speed = 60;\nlet limit = 50;\nif (speed < limit) {\n    \"أنت تجاوزت الحد الأقصى للسرعة.\";\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "60 مش أصغر من 50، فمش هيظهر حاجة.",
+    "60 أكبر من 50 فالشرط متحقق و console.log يطبع التحذير.",
+    "الشرط صح لكن مفيش console.log، فمش هيظهر حاجة.",
+    "الشرط غلط ومفيش console.log."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"يمكنك إتمام عملية الشراء.\"",
+   "options": [
+    "```js\nlet money = 5000;\nlet price = 4000;\nelse (price > money) {\n    console.log(\"يمكنك إتمام عملية الشراء.\");\n}\n```",
+    "```js\nlet money = 5000;\nlet price = 4000;\nelse (price < money) {\n    console.log(\"يمكنك إتمام عملية الشراء.\");\n}\n```",
+    "```js\nlet money = 5000;\nlet price = 4000;\nif (price < money) {\n    console.log(\"يمكنك إتمام عملية الشراء.\");\n}\n```",
+    "```js\nlet money = 5000;\nlet price = 4000;\nif (price > money) {\n    console.log(\"يمكنك إتمام عملية الشراء.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "else مينفعش تيجي من غير if قبلها.",
+    "الشرط صح، لكن else من غير if خطأ في الصياغة.",
+    "4000 أصغر من 5000 فالشرط متحقق وتتطبع الرسالة.",
+    "4000 مش أكبر من 5000، فمش هيظهر حاجة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"الحمولة ثقيلة جداً.\"",
+   "options": [
+    "```js\nlet weight = 200;\nlet limit = 100;\nif (limit > weight) {\n    console.log(\"الحمولة ضمن الحد المسموح به.\");\n    else {\n        console.log(\"الحمولة ثقيلة جداً.\");\n    }\n}\n```",
+    "```js\nlet weight = 200;\nlet limit = 100;\nif (limit < weight) {\n    console.log(\"الحمولة ضمن الحد المسموح به.\");\n    else {\n        console.log(\"الحمولة ثقيلة جداً.\");\n    }\n}\n```",
+    "```js\nlet weight = 200;\nlet limit = 100;\nif (limit > weight) {\n    console.log(\"الحمولة ضمن الحد المسموح به.\");\n} else {\n    console.log(\"الحمولة ثقيلة جداً.\");\n}\n```",
+    "```js\nlet weight = 200;\nlet limit = 100;\nif (limit < weight) {\n    console.log(\"الحمولة ضمن الحد المسموح به.\");\n} else {\n    console.log(\"الحمولة ثقيلة جداً.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "else مكتوبة جوه أقواس if، ولازم تيجي بعد ما القوس يتقفل.",
+    "نفس الغلطة: else جوه if، فده خطأ في الصياغة.",
+    "100 مش أكبر من 200 فيتنفذ else ويطبع إن الحمولة ثقيلة.",
+    "100 أصغر من 200 فالشرط متحقق، ويطبع إنها ضمن الحد."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nأنا أكبر سناً.\nنحن في نفس السنة.\n```",
+   "options": [
+    "```js\nlet myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\nif (myBirthYear > kenBirthYear) {\n    console.log(\"أنا أكبر سناً.\");\n}\nif (myBirthYear == mikaBirthYear) {\n    console.log(\"نحن في نفس السنة.\");\n}\n```",
+    "```js\nlet myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\nif (myBirthYear > kenBirthYear) {\n    console.log(\"أنا أكبر سناً.\");\n}\nif (myBirthYear = mikaBirthYear) {\n    console.log(\"نحن في نفس السنة.\");\n}\n```",
+    "```js\nlet myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\nif (myBirthYear < kenBirthYear) {\n    console.log(\"أنا أكبر سناً.\");\n}\nif (myBirthYear == mikaBirthYear) {\n    console.log(\"نحن في نفس السنة.\");\n}\n```",
+    "```js\nlet myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\nif (myBirthYear < kenBirthYear) {\n    console.log(\"أنا أكبر سناً.\");\n}\nif (myBirthYear = mikaBirthYear) {\n    console.log(\"نحن في نفس السنة.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "2000 مش أكبر من 2010، فأول جملة مش هتتطبع.",
+    "أول شرط مش متحقق، فهيطبع الجملة التانية بس.",
+    "سنة 2000 أقل من 2010 يعني أنا أكبر، و == بتقارن السنتين.",
+    "انتبه: بيطبع نفس الناتج، لكن = تعيين مش مقارنة، فالكود غلط."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nاكتمل الشراء.\n100\n```",
+   "options": [
+    "```js\nlet bank = 200;\nlet cost = 1000;\nbank = bank - cost;\nif (bank < cost) {\n    console.log(\"ليس هناك ما يكفي من المال.\");\n} else {\n    console.log(\"اكتمل الشراء.\");\n}\nbank = bank + 900;\nconsole.log(bank);\n```",
+    "```js\nlet bank = 200;\nlet cost = 1000;\nbank = bank - cost;\nif (bank < cost) {\n    console.log(\"ليس هناك ما يكفي من المال.\");\n} else {\n    console.log(\"اكتمل الشراء.\");\n}\nbank = bank - 900;\nconsole.log(bank);\n```",
+    "```js\nlet bank = 200;\nlet cost = 1000;\nbank = bank + 900;\nif (bank < cost) {\n    console.log(\"ليس هناك ما يكفي من المال.\");\n} else {\n    console.log(\"اكتمل الشراء.\");\n}\nbank = bank - cost;\nconsole.log(bank);\n```",
+    "```js\nlet bank = 200;\nlet cost = 1000;\nbank = bank - 900;\nif (bank < cost) {\n    console.log(\"ليس هناك ما يكفي من المال.\");\n} else {\n    console.log(\"اكتمل الشراء.\");\n}\nbank = bank - cost;\nconsole.log(bank);\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "bank بقت -800 فيطبع إن المال مش كفاية، وبعدها 100.",
+    "bank بقت -800 فيطبع إن المال مش كفاية، وبعدها -1700.",
+    "200 + 900 = 1100 مش أقل من 1000، فيكتمل الشراء ويتبقى 100.",
+    "bank بقت -700 فيطبع إن المال مش كفاية، وبعدها -1700."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"صباح الخير.\"",
+   "options": [
+    "```js\nlet text = \"صباح الخير.\";\nconsole.log(text);\n```",
+    "```js\nlet text < \"صباح الخير.\";\nconsole.log(text);\n```",
+    "```js\nconsole.log(text);\nlet text < \"صباح الخير.\";\n```",
+    "```js\nconsole.log(text);\nlet text = \"صباح الخير.\";\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "المتغير اتعرّف بـ = الأول وبعدين اتطبع.",
+    "تعريف المتغير بيكون بـ = مش <، فده خطأ في الصياغة.",
+    "نفس غلطة < في التعريف، وكمان الطباعة قبل التعريف.",
+    "مينفعش نطبع المتغير قبل ما يتعرّف بـ let، فيحدث خطأ."
+   ]
+  }
+ ]
+}

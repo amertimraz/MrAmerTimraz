@@ -1,0 +1,313 @@
+{
+ "title": "توفاس - الاختبار الثالث",
+ "stage": "Secondary1",
+ "order": 3,
+ "questions": [
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nصباح الخير.\nمرحباً.\nمساء الخير.\n```",
+   "options": [
+    "```js\nlet greeting = \"مساء الخير.\";\nconsole.log(greeting);\ngreeting = \"مرحباً.\";\nconsole.log(greeting);\ngreeting = \"صباح الخير.\";\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"صباح الخير.\";\nconsole.log(greeting);\ngreeting = \"مرحباً.\";\nconsole.log(greeting);\ngreeting = \"مساء الخير.\";\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"صباح الخير.\";\nconsole.log(greeting);\ngreeting \"مرحباً.\";\nconsole.log(greeting);\ngreeting \"مساء الخير.\";\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"مساء الخير.\";\nconsole.log(greeting);\ngreeting \"مرحباً.\";\nconsole.log(greeting);\ngreeting \"صباح الخير.\";\nconsole.log(greeting);\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "الترتيب معكوس: هيطبع \"مساء الخير.\" الأول.",
+    "كل مرة بيطبع قيمة greeting وبعدها يغيّرها، فالترتيب مظبوط.",
+    "ناقص = عند تغيير قيمة المتغير، خطأ في الصياغة.",
+    "ناقص = عند تغيير القيمة، وكمان الترتيب معكوس."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nتحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\nمبلغ الدفع:\n2000\n```",
+   "options": [
+    "```js\nlet price = 2500;\nlet discount = 500;\nif (price >= 2500) {\n    console.log(\"تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\");\n    price = price - discount;\n}\nconsole.log(\"مبلغ الدفع:\");\nconsole.log(price);\n```",
+    "```js\nlet price = 2500;\nlet discount = 500;\nprice >= 2500 {\n    console.log(\"تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\");\n    price = price - discount;\n}\nconsole.log(\"مبلغ الدفع:\");\nconsole.log(price);\n```",
+    "```js\nlet price = 2500;\nlet discount = 500;\nprice = price - discount;\nprice >= 2500 {\n    console.log(\"تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\");\n}\nconsole.log(\"مبلغ الدفع:\");\nconsole.log(price);\n```",
+    "```js\nlet price = 2500;\nlet discount = 500;\nprice = price - discount;\nif (price >= 2500) {\n    console.log(\"تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\");\n}\nconsole.log(\"مبلغ الدفع:\");\nconsole.log(price);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "2500 >= 2500 متحقق: يطبع رسالة الخصم، و price تبقى 2000.",
+    "ناقص if قبل الشرط، خطأ في الصياغة.",
+    "ناقص if قبل الشرط، خطأ في الصياغة.",
+    "الخصم اتعمل قبل الشرط، فـ 2000 مش >= 2500 ورسالة الخصم مش هتظهر."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nسعيد بلقائك، أنا كين.\nأتطلع إلى العمل معك.\n```",
+   "options": [
+    "```js\n\"سعيد بلقائك، أنا كين.\";\n\"أتطلع إلى العمل معك.\";\n```",
+    "```js\n(\"سعيد بلقائك، أنا كين.\")console.log;\n(\"أتطلع إلى العمل معك.\")console.log;\n```",
+    "```js\nconsole.log(\"سعيد بلقائك، أنا كين.\");\nconsole.log(\"أتطلع إلى العمل معك.\");\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "نصوص من غير console.log، فمش هيظهر أي حاجة.",
+    "console.log لازم ييجي قبل الأقواس مش بعدها، خطأ في الصياغة.",
+    "console.log بيطبع كل جملة في سطر بالترتيب."
+   ]
+  },
+  {
+   "text": "حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج:\n```js\nconsole.log(\"دعنا نحسب.\");\nconsole.log(10 * 5);\n```",
+   "options": [
+    "```out\nدعنا نحسب.\n2\n```",
+    "```out\nدعنا نحسب.\n50\n```",
+    "```out\nدعنا نحسب.\n5\n```",
+    "```out\nدعنا نحسب.\n15\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "2 ناتج القسمة 10 / 5، والبرنامج بيضرب.",
+    "10 * 5 = 50، وبتتطبع بعد \"دعنا نحسب.\".",
+    "5 مش ناتج العملية، العملية ضرب 10 * 5.",
+    "15 ناتج الجمع 10 + 5، والبرنامج بيضرب."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"سبتمبر\"",
+   "options": [
+    "```js\nlet month = \"سبتمبر\";\nconsole.log(month);\n```",
+    "```js\nlet month \"سبتمبر\";\nconsole.log(month);\n```",
+    "```js\nlet month > \"سبتمبر\";\nconsole.log(month);\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "المتغير اتعرّف بعلامة = و console.log(month) بيطبع قيمته.",
+    "ناقص = في تعريف المتغير، خطأ في الصياغة.",
+    "تعريف المتغير بيكون بـ = مش >، خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"لا يزال حر الصيف مستمراً وشديداً.\"",
+   "options": [
+    "```js\nlet month = \"سبتمبر\";\nif {\n    console.log(\"لا يزال حر الصيف مستمراً وشديداً.\");\n}\n```",
+    "```js\nlet month > \"سبتمبر\";\nif {\n    console.log(\"لا يزال حر الصيف مستمراً وشديداً.\");\n}\n```",
+    "```js\nlet month = \"سبتمبر\";\nif (month == \"سبتمبر\") {\n    console.log(\"لا يزال حر الصيف مستمراً وشديداً.\");\n}\n```",
+    "```js\nlet month > \"سبتمبر\";\nif (month == \"سبتمبر\") {\n    console.log(\"لا يزال حر الصيف مستمراً وشديداً.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "if لازم بعدها شرط بين قوسين.",
+    "let month > خطأ، وكمان if من غير شرط.",
+    "month تساوي \"سبتمبر\" فالشرط متحقق وتتطبع الجملة.",
+    "الشرط صح، لكن التعريف بـ > بدل = خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"عشاء الليلة هو طعامي المفضل.\"",
+   "options": [
+    "```js\nlet favouriteFood = \"أرز أومليت\";\nlet todayDinner = \"أرز أومليت\";\nif (favouriteFood - todayDinner) {\n    console.log(\"عشاء الليلة هو طعامي المفضل.\");\n}\n```",
+    "```js\nlet favouriteFood = \"أرز أومليت\";\nlet todayDinner = \"أرز أومليت\";\nif (favouriteFood == todayDinner) {\n    console.log(\"عشاء الليلة هو طعامي المفضل.\");\n}\n```",
+    "```js\nlet favouriteFood = \"أرز أومليت\";\nlet todayDinner = \"أرز أومليت\";\nif (favouriteFood < todayDinner) {\n    console.log(\"عشاء الليلة هو طعامي المفضل.\");\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "طرح نصين ناتجه مش رقم (NaN) ويتحسب \"غلط\"، فمش هيظهر حاجة.",
+    "القيمتين متساويتين، و == بتقارن، فتتطبع الجملة.",
+    "النصين متساويين، فمفيش واحد أصغر من التاني ومش هيظهر حاجة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"وصلت إلى المدرسة.\"",
+   "options": [
+    "```js\nlet destination = \"مدرسة\";\nif (destination == \"موقف الحافلات.\") {\n    console.log(\"وصلت إلى موقف الحافلات.\");\n} else if (destination == \"مدرسة\") {\n    console.log(\"وصلت إلى المدرسة.\");\n} else {\n    console.log(\"لا أعرف الوجهة.\");\n}\n```",
+    "```js\nlet destination = \"مدرسة\";\nif (destination == \"موقف الحافلات.\") {\n    console.log(\"وصلت إلى موقف الحافلات.\");\n} else (destination == \"مدرسة\") {\n    console.log(\"وصلت إلى المدرسة.\");\n} else {\n    console.log(\"لا أعرف الوجهة.\");\n}\n```",
+    "```js\nlet destination = \"مدرسة\";\nif (destination = \"موقف الحافلات.\") {\n    console.log(\"وصلت إلى موقف الحافلات.\");\n} else if (destination = \"مدرسة\") {\n    console.log(\"وصلت إلى المدرسة.\");\n} else {\n    console.log(\"لا أعرف الوجهة.\");\n}\n```",
+    "```js\nlet destination = \"مدرسة\";\nif (destination = \"موقف الحافلات.\") {\n    console.log(\"وصلت إلى موقف الحافلات.\");\n} else (destination = \"مدرسة\") {\n    console.log(\"وصلت إلى المدرسة.\");\n} else {\n    console.log(\"لا أعرف الوجهة.\");\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "أول شرط مش متحقق، و else if متحقق فيطبع \"وصلت إلى المدرسة.\".",
+    "else بعدها شرط من غير if، خطأ في الصياغة.",
+    "= تعيين مش مقارنة، فأول شرط يتحقق ويطبع \"وصلت إلى موقف الحافلات.\".",
+    "else (…) من غير if خطأ في الصياغة، وكمان = مش للمقارنة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"سأتناول وجبة خفيفة.\"",
+   "options": [
+    "```js\nlet action = \"يدرس\";\nlet timeZone = 16;\nif (timeZone < 15) {\n    action = \"سأتناول وجبة خفيفة.\";\n}\nconsole.log(action);\n```",
+    "```js\nlet action = \"يدرس\";\nlet timeZone = 16;\nif (timeZone > 15) {\n    action(\"سأتناول وجبة خفيفة.\");\n}\nconsole.log(action);\n```",
+    "```js\nlet action = \"يدرس\";\nlet timeZone = 16;\nif (timeZone > 15) {\n    action = \"سأتناول وجبة خفيفة.\";\n}\nconsole.log(action);\n```",
+    "```js\nlet action = \"يدرس\";\nlet timeZone = 16;\nif (timeZone < 15) {\n    action(\"سأتناول وجبة خفيفة.\");\n}\nconsole.log(action);\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "16 مش أصغر من 15، فـ action مش هتتغير ويطبع \"يدرس\".",
+    "action نص مش دالة، فيحدث خطأ وقت التشغيل.",
+    "16 أكبر من 15، فـ action تتغير بـ = وتتطبع الجملة المطلوبة.",
+    "الشرط مش متحقق، فهيطبع \"يدرس\"."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nnum هو رقم لا يساوي 7 أو 9\nnum هو عدد أكبر من 10\n```",
+   "options": [
+    "```js\nlet num = 15;\nif (num == 7) {\n    console.log(\"num يساوي 7\");\n} else (num == 9) {\n    console.log(\"num يساوي 9\");\n} else {\n    console.log(\"num هو رقم لا يساوي 7 أو 9\");\n}\nif (num > 10) {\n    console.log(\"num هو عدد أكبر من 10\");\n}\n```",
+    "```js\nlet num = 15;\nif (num == 7) {\n    console.log(\"num يساوي 7\");\n} else if (num == 9) {\n    console.log(\"num يساوي 9\");\n} else {\n    console.log(\"num هو رقم لا يساوي 7 أو 9\");\n}\nif (num > 10) {\n    console.log(\"num هو عدد أكبر من 10\");\n}\n```",
+    "```js\nlet num = 15;\nif (num == 7) {\n    console.log(\"num يساوي 7\");\n} else (num == 9) {\n    console.log(\"num يساوي 9\");\n} else {\n    console.log(\"num هو رقم لا يساوي 7 أو 9\");\n}\nif (num < 10) {\n    console.log(\"num هو عدد أكبر من 10\");\n}\n```",
+    "```js\nlet num = 15;\nif (num == 7) {\n    console.log(\"num يساوي 7\");\n} else if (num == 9) {\n    console.log(\"num يساوي 9\");\n} else {\n    console.log(\"num هو رقم لا يساوي 7 أو 9\");\n}\nif (num < 10) {\n    console.log(\"num هو عدد أكبر من 10\");\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "else (num == 9) من غير if خطأ في الصياغة.",
+    "15 لا تساوي 7 أو 9 فيتنفذ else، و 15 > 10 فيطبع السطر التاني.",
+    "خطأ في الصياغة بسبب else (…)، وكمان الشرط التاني معكوس.",
+    "15 مش أصغر من 10، فهيطبع السطر الأول بس."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nهيا نأكل.\nشكراً على الوجبة.\n```",
+   "options": [
+    "```js\nlet greeting = \"هيا نأكل.\";\nconsole.log(greeting);\ngreeting(\"شكراً على الوجبة.\");\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"هيا نأكل.\";\ngreeting(\"شكراً على الوجبة.\");\nconsole.log(greeting);\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"هيا نأكل.\";\ngreeting = \"شكراً على الوجبة.\";\nconsole.log(greeting);\nconsole.log(greeting);\n```",
+    "```js\nlet greeting = \"هيا نأكل.\";\nconsole.log(greeting);\ngreeting = \"شكراً على الوجبة.\";\nconsole.log(greeting);\n```"
+   ],
+   "answer": 3,
+   "explanations": [
+    "هيطبع \"هيا نأكل.\" وبعدين خطأ، لأن greeting نص مش دالة.",
+    "greeting نص مش دالة، فيحدث خطأ قبل أي طباعة.",
+    "القيمة اتغيرت قبل أول طباعة، فهيطبع \"شكراً على الوجبة.\" مرتين.",
+    "يطبع القيمة الأولى، وبعدين يغيّرها ويطبع الجديدة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"وزني أقل من 60 كجم.\"",
+   "options": [
+    "```js\nif (weight >= 60) {\n    console.log(\"وزني 60 كجم أو أكثر.\");\n} else {\n    console.log(\"وزني أقل من 60 كجم.\");\n}\nlet weight = 40;\n```",
+    "```js\nlet weight = 40;\nif (weight >= 60) {\n    console.log(\"وزني 60 كجم أو أكثر.\");\n} else {\n    console.log(\"وزني أقل من 60 كجم.\");\n}\n```",
+    "```js\nlet weight = 40;\nif (weight >= 60) {\n    console.log(\"وزني 60 كجم أو أكثر.\");\n} if {\n    console.log(\"وزني أقل من 60 كجم.\");\n}\n```",
+    "```js\nif (weight >= 60) {\n    console.log(\"وزني 60 كجم أو أكثر.\");\n} if {\n    console.log(\"وزني أقل من 60 كجم.\");\n}\nlet weight = 40;\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "استخدمنا weight قبل تعريفه بـ let، فيحدث خطأ.",
+    "weight = 40 أقل من 60، فيتنفذ else وتتطبع الجملة.",
+    "if التانية من غير شرط بين قوسين، خطأ في الصياغة.",
+    "خطأ في الصياغة بسبب if من غير شرط، وكمان التعريف متأخر."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"كرة القدم.\"",
+   "options": [
+    "```js\nlet sport \"كرة القدم.\";\nsport;\n```",
+    "```js\nlet sport = \"كرة القدم.\";\nconsole.log(sport);\n```",
+    "```js\nlet sport \"كرة القدم.\";\nconsole.log(sport);\n```",
+    "```js\nlet sport = \"كرة القدم.\";\nsport;\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "ناقص = في التعريف، ومفيش console.log.",
+    "المتغير اتعرّف صح و console.log(sport) بيطبع قيمته.",
+    "ناقص = في تعريف المتغير، خطأ في الصياغة.",
+    "من غير console.log مش هيظهر أي حاجة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"البطارية منخفضة.\"",
+   "options": [
+    "```js\nlet batteryResidual = 20;\nif (batteryResidual < 10) {\n    console.log(\"يوصى بالشحن.\");\n} else (batteryResidual < 30) {\n    console.log(\"البطارية منخفضة.\");\n} else {\n    console.log(\"مستوى البطارية جيد.\");\n}\n```",
+    "```js\nlet batteryResidual = 20;\nif (batteryResidual < 10) {\n    console.log(\"يوصى بالشحن.\");\n} else if (batteryResidual < 30) {\n    console.log(\"البطارية منخفضة.\");\n} else {\n    console.log(\"مستوى البطارية جيد.\");\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "else (…) من غير if خطأ في الصياغة.",
+    "20 مش أصغر من 10 لكنها أصغر من 30، فيطبع \"البطارية منخفضة.\"."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"أنت على الخطة العادية.\"",
+   "options": [
+    "```js\nlet plan \"B\";\nif (plan == \"A\") {\n    console.log(\"أنت على الخطة الممتازة.\");\n} else if (plan == \"B\") {\n    console.log(\"أنت على الخطة العادية.\");\n} else {\n    console.log(\"أنت على الخطة الخفيفة.\");\n}\n```",
+    "```js\nlet plan \"B\";\nif (plan == \"A\") {\n    console.log(\"أنت على الخطة الممتازة.\");\n} (plan == \"B\") {\n    console.log(\"أنت على الخطة العادية.\");\n} else {\n    console.log(\"أنت على الخطة الخفيفة.\");\n}\n```",
+    "```js\nlet plan = \"B\";\nif (plan == \"A\") {\n    console.log(\"أنت على الخطة الممتازة.\");\n} (plan == \"B\") {\n    console.log(\"أنت على الخطة العادية.\");\n} else {\n    console.log(\"أنت على الخطة الخفيفة.\");\n}\n```",
+    "```js\nlet plan = \"B\";\nif (plan == \"A\") {\n    console.log(\"أنت على الخطة الممتازة.\");\n} else if (plan == \"B\") {\n    console.log(\"أنت على الخطة العادية.\");\n} else {\n    console.log(\"أنت على الخطة الخفيفة.\");\n}\n```"
+   ],
+   "answer": 3,
+   "explanations": [
+    "ناقص = في let plan \"B\"، خطأ في الصياغة.",
+    "ناقص = في التعريف، وكمان ناقص else if.",
+    "ناقص else if قبل الشرط التاني، خطأ في الصياغة.",
+    "plan تساوي \"B\"، فيتنفذ else if وتتطبع الجملة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nالفريق الأبيض.\nالمجموعة B.\n```",
+   "options": [
+    "```js\nlet group = \"أبيض\";\nlet num = 15;\nif (group == \"أبيض\") {\n    console.log(\"الفريق الأبيض.\");\n} else {\n    console.log(\"الفريق الأحمر.\");\n}\nif (num < 10) {\n    console.log(\"المجموعة A.\");\n} else (num < 20) {\n    console.log(\"المجموعة B.\");\n} else {\n    console.log(\"المجموعة C.\");\n}\n```",
+    "```js\nlet group = \"أبيض\";\nlet num = 15;\nif (group == \"أبيض\") {\n    console.log(\"الفريق الأبيض.\");\n}\nconsole.log(\"الفريق الأحمر.\");\nif (num < 10) {\n    console.log(\"المجموعة A.\");\n} else (num < 20) {\n    console.log(\"المجموعة B.\");\n} else {\n    console.log(\"المجموعة C.\");\n}\n```",
+    "```js\nlet group = \"أبيض\";\nlet num = 15;\nif (group == \"أبيض\") {\n    console.log(\"الفريق الأبيض.\");\n} else {\n    console.log(\"الفريق الأحمر.\");\n}\nif (num < 10) {\n    console.log(\"المجموعة A.\");\n} else if (num < 20) {\n    console.log(\"المجموعة B.\");\n} else {\n    console.log(\"المجموعة C.\");\n}\n```",
+    "```js\nlet group = \"أبيض\";\nlet num = 15;\nif (group == \"أبيض\") {\n    console.log(\"الفريق الأبيض.\");\n}\nconsole.log(\"الفريق الأحمر.\");\nif (num < 10) {\n    console.log(\"المجموعة A.\");\n} else if (num < 20) {\n    console.log(\"المجموعة B.\");\n} else {\n    console.log(\"المجموعة C.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "else (num < 20) من غير if خطأ في الصياغة.",
+    "خطأ في الصياغة بسبب else (…) من غير if.",
+    "group أبيض، و 15 أقل من 20، فيطبع الفريق الأبيض والمجموعة B.",
+    "\"الفريق الأحمر.\" مكتوبة بره الشرط من غير else، فهتتطبع دايمًا."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"فتح القفل.\"",
+   "options": [
+    "```js\nlet password = \"123456\";\nif (password \"123456\") {\n    console.log(\"فتح القفل.\");\n} if {\n    console.log(\"كلمة مرور غير صحيحة.\");\n}\n```",
+    "```js\nlet password = \"123456\";\nif (password \"123456\") {\n    console.log(\"فتح القفل.\");\n} else {\n    console.log(\"كلمة مرور غير صحيحة.\");\n}\n```",
+    "```js\nlet password = \"123456\";\nif (password == \"123456\") {\n    console.log(\"فتح القفل.\");\n} else {\n    console.log(\"كلمة مرور غير صحيحة.\");\n}\n```",
+    "```js\nlet password = \"123456\";\nif (password == \"123456\") {\n    console.log(\"فتح القفل.\");\n} if {\n    console.log(\"كلمة مرور غير صحيحة.\");\n}\n```"
+   ],
+   "answer": 2,
+   "explanations": [
+    "ناقص == في الشرط، وكمان if التانية من غير شرط.",
+    "ناقص == بين password والقيمة، خطأ في الصياغة.",
+    "كلمة المرور مطابقة، فالشرط متحقق ويطبع \"فتح القفل.\".",
+    "if التانية من غير شرط بين قوسين، لازم تكون else."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"كانت درجة اختباري أقل من متوسط الصف.\"",
+   "options": [
+    "```js\nlet myTestScore = 70;\nlet classAverage = 80;\nif (myTestScore > classAverage) {\n    console.log(\"كانت درجة اختباري أقل من متوسط الصف.\");\n} else {\n    console.log(\"كانت درجة اختباري أعلى من متوسط الصف.\");\n}\n```",
+    "```js\nlet myTestScore = 70;\nlet classAverage = 80;\nif (myTestScore < classAverage) {\n    console.log(\"كانت درجة اختباري أقل من متوسط الصف.\");\n} else {\n    console.log(\"كانت درجة اختباري أعلى من متوسط الصف.\");\n}\n```",
+    "```js\nlet myTestScore = 70;\nlet classAverage = 80;\nelse (myTestScore > classAverage) {\n    console.log(\"كانت درجة اختباري أقل من متوسط الصف.\");\n} else {\n    console.log(\"كانت درجة اختباري أعلى من متوسط الصف.\");\n}\n```",
+    "```js\nlet myTestScore = 70;\nlet classAverage = 80;\nelse (myTestScore < classAverage) {\n    console.log(\"كانت درجة اختباري أقل من متوسط الصف.\");\n} else {\n    console.log(\"كانت درجة اختباري أعلى من متوسط الصف.\");\n}\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "70 مش أكبر من 80، فيتنفذ else ويطبع إن الدرجة أعلى.",
+    "70 أقل من 80، فالشرط متحقق وتتطبع الجملة المطلوبة.",
+    "مينفعش نبدأ بـ else من غير if قبلها.",
+    "الشرط صح، لكن else من غير if خطأ في الصياغة."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n```out\nسأقوم بالشراء.\nهذا هو مقدار المال الذي لديك.\n2000\n```",
+   "options": [
+    "```js\nlet price = 3000;\nlet wallet = 5000;\nif (price < wallet) {\n    console.log(\"سأقوم بالشراء.\");\n    wallet = wallet - price;\n}\nif (wallet == 0) {\n    console.log(\"ليس لديك ما يكفي من المال.\");\n} else {\n    console.log(\"هذا هو مقدار المال الذي لديك.\");\n    console.log(wallet);\n}\n```",
+    "```js\nlet price = 3000;\nlet wallet = 5000;\nif (price > wallet) {\n    console.log(\"سأقوم بالشراء.\");\n    wallet = wallet - price;\n}\nif (wallet = 0) {\n    console.log(\"ليس لديك ما يكفي من المال.\");\n} else {\n    console.log(\"هذا هو مقدار المال الذي لديك.\");\n    console.log(wallet);\n}\n```",
+    "```js\nlet price = 3000;\nlet wallet = 5000;\nif (price > wallet) {\n    console.log(\"سأقوم بالشراء.\");\n    wallet = wallet - price;\n}\nif (wallet == 0) {\n    console.log(\"ليس لديك ما يكفي من المال.\");\n} else {\n    console.log(\"هذا هو مقدار المال الذي لديك.\");\n    console.log(wallet);\n}\n```",
+    "```js\nlet price = 3000;\nlet wallet = 5000;\nif (price < wallet) {\n    console.log(\"سأقوم بالشراء.\");\n    wallet = wallet - price;\n}\nif (wallet = 0) {\n    console.log(\"ليس لديك ما يكفي من المال.\");\n} else {\n    console.log(\"هذا هو مقدار المال الذي لديك.\");\n    console.log(wallet);\n}\n```"
+   ],
+   "answer": 0,
+   "explanations": [
+    "3000 أقل من 5000: يشتري ويتبقى 2000، و wallet مش صفر فيطبعها.",
+    "مش هيشتري، و wallet = 0 تعيين مش مقارنة، فيطبع 0.",
+    "3000 مش أكبر من 5000، فمش هيشتري ويطبع 5000.",
+    "هيشتري، لكن wallet = 0 بتصفّر المحفظة فيطبع 0."
+   ]
+  },
+  {
+   "text": "حدد البرنامج الذي يقوم بإخراج \"إنه يوم حار.\"",
+   "options": [
+    "```js\n(\"إنه يوم حار.\");\n```",
+    "```js\nconsole.log(\"إنه يوم حار.\");\n```"
+   ],
+   "answer": 1,
+   "explanations": [
+    "الأقواس لوحدها مش بتطبع حاجة.",
+    "console.log بيطبع الجملة على الشاشة."
+   ]
+  }
+ ]
+}

@@ -43,6 +43,7 @@ public class AppDbContext : DbContext
     public DbSet<ReviewQuiz> ReviewQuizzes => Set<ReviewQuiz>();
     public DbSet<ReviewQuestion> ReviewQuestions => Set<ReviewQuestion>();
     public DbSet<ReviewAttempt> ReviewAttempts => Set<ReviewAttempt>();
+    public DbSet<PracticeAttempt> PracticeAttempts => Set<PracticeAttempt>();
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -275,6 +276,12 @@ public class AppDbContext : DbContext
                   .WithMany(qz => qz.Questions)
                   .HasForeignKey(q => q.ReviewQuizId)
                   .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<PracticeAttempt>(e =>
+        {
+            e.HasIndex(a => a.Token).IsUnique();
+            e.HasIndex(a => new { a.ExamNumber, a.Score });
         });
 
         modelBuilder.Entity<ReviewAttempt>(entity =>

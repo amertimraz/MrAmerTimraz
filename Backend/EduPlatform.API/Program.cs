@@ -73,6 +73,7 @@ builder.Services.AddScoped<IMuxService, MuxService>();
 builder.Services.AddSingleton<IInquiryNotifier, InquiryNotifier>();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<EduPlatform.API.Assessments.AssessmentCatalog>();
+builder.Services.AddSingleton<EduPlatform.API.Assessments.PracticeCatalog>();
 builder.Services.AddHostedService<EduPlatform.API.Assessments.AssessmentWatcher>();
 builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o =>
 {
@@ -121,6 +122,12 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
                 Window = TimeSpan.FromSeconds(10)
             }));
+
+    // Public practice: starting attempts, 30 per 10 minutes per IP (classrooms may share one)
+    options.AddPolicy("practice", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 }));
 
     // Teacher price-quote requests: 5 per 10 minutes per IP
     options.AddPolicy("inquiries", httpContext =>

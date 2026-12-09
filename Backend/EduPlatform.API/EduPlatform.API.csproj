@@ -26,6 +26,7 @@
   <ItemGroup>
     <!-- Solved assessment content is read from disk at runtime; make sure it ships with build and publish. -->
     <Content Update="Assessments\Content\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="ReviewContent\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
