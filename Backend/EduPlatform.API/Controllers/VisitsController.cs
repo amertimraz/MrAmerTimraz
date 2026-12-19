@@ -15,7 +15,7 @@ namespace EduPlatform.API.Controllers;
 [Route("api/[controller]")]
 public class VisitsController : ControllerBase
 {
-    private static readonly string[] AllowedPages = { "assessments", "teachers" };
+    private static readonly string[] AllowedPages = { "assessments", "teachers", "final-reviews" };
 
     // Per-booklet counters in the teachers section: "teacher-booklet-{id}".
     private static bool IsAllowed(string page) =>

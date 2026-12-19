@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Check, MessageCircle } from 'lucide-react';
+import { Check, Eye, MessageCircle } from 'lucide-react';
+import { visitsApi } from '../api/assessments';
 import { waLink } from '../data/contact';
 
 // To add a grade: drop its cover in public/final-reviews/ and add an entry here.
@@ -167,6 +168,17 @@ const STAGES: { key: 'all' | 'prim' | 'prep' | 'sec'; label: string }[] = [
 
 export default function FinalReviewsPage() {
   const [stage, setStage] = useState<'all' | 'prim' | 'prep' | 'sec'>('all');
+  // One counted visit per browser session, then show the running total.
+  const [visits, setVisits] = useState<number | null>(null);
+  useEffect(() => {
+    let counted = false;
+    try { counted = sessionStorage.getItem('final-reviews-visit') === '1'; } catch { /* storage blocked */ }
+    (counted ? visitsApi.get('final-reviews') : visitsApi.hit('final-reviews'))
+      .then(n => {
+        setVisits(n);
+        try { sessionStorage.setItem('final-reviews-visit', '1'); } catch { /* storage blocked */ }
+      }).catch(() => {});
+  }, []);
   useEffect(() => {
     const prev = document.title;
     document.title = 'المراجعات النهائية | أ/ عامر تمراز';
@@ -269,6 +281,13 @@ export default function FinalReviewsPage() {
             </article>
           ))}
         </div>
+
+        {visits !== null && (
+          <div className="fixed bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-full bg-black/50 backdrop-blur border border-white/10 px-3 py-1 text-xs font-bold text-gray-300"
+               aria-label={`عدد الزيارات ${visits.toLocaleString('ar-EG')}`}>
+            <Eye size={14} aria-hidden /> {visits.toLocaleString('ar-EG')}
+          </div>
+        )}
 
         <p className="text-center text-gray-500 text-sm mt-8">أ/ عامر تمراز · منصة الأستاذ عامر تمراز</p>
       </div>
