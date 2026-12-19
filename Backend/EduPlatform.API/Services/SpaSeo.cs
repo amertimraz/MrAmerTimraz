@@ -71,6 +71,11 @@ public static class SpaSeo
 
     private static async Task<(string Title, string Desc, string? Image)?> ResolveAsync(HttpContext ctx, string path)
     {
+        if (path.Equals("/final-reviews", StringComparison.OrdinalIgnoreCase))
+            return ("المراجعات النهائية PDF لكل الصفوف",
+                    "مراجعات نهائية بالشرح والأسئلة والنماذج من رابعة ابتدائي لأولى ثانوي، ملف PDF جاهز للطباعة والمذاكرة. اطلب نسختك على واتساب.",
+                    Site + "/final-reviews/og.jpg");
+
         if (Pages.TryGetValue(path, out var page)) return (page.Title, page.Desc, null);
 
         var parts = path.Trim('/').Split('/');
