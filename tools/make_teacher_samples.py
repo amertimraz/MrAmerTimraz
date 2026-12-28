@@ -1,6 +1,5 @@
 # Builds the watermarked sample pages shown on /teacher-samples.
 # Re-run after a booklet is updated:  python -X utf8 tools/make_teacher_samples.py
-import random
 from pathlib import Path
 
 import pymupdf
@@ -21,9 +20,24 @@ BOOKS = {
     'sec2-ar': r'تانية ثانوي عربي\برمجة تانية ثانوي عربي - ترم 2.pdf',
     'sec2-en': r'تانية ثانوي لغات\برمجة تانية ثانوي لغات - ترم 2.pdf',
 }
-# unit divider pages say nothing about the content: swap them for the page named here
-SWAP = {'sec2-ar': {3: 7, 24: 25}, 'sec2-en': {3: 7}}  # 1-based page numbers
-WIDTH = 760  # readable on a phone, too small to print as a real booklet
+# Hand-picked pages (1-based), in the order of the labels in TeacherSamplesPage.tsx:
+# cover, contents, then explanation / questions / test / answers (where the booklet has them).
+PICKS = {
+    'prim4-ar': [1, 3, 5, 7, 101, 119],
+    'prim5-ar': [1, 3, 5, 7, 101, 119],
+    'prim6-ar': [1, 3, 5, 7, 101, 119],
+    'prim5-en': [1, 3, 5, 9, 127, 139],
+    'prim6-en': [1, 3, 5, 9, 127, 139],
+    'prep1-ar': [1, 2, 4, 45, 12, 14],
+    'prep2-ar': [1, 2, 4, 7, 9, 101],
+    'sec1-ar': [1, 2, 3, 8, 23, 55],
+    'sec1-en': [1, 2, 3, 8, 23, 55],
+    'sec2-ar': [1, 2, 4, 15, 47, 157],
+    'sec2-en': [1, 2, 4, 15, 48, 169],
+}
+WIDTH = 1300  # sharp enough to zoom into on a phone
+THUMB = 240
+SCALE = WIDTH / 760  # the watermark was tuned at 760px
 
 
 def stamp():
@@ -41,10 +55,12 @@ STAMP = stamp()
 
 
 def watermark(img):
+    mark = STAMP.resize((round(STAMP.width * SCALE), round(STAMP.height * SCALE)), Image.LANCZOS)
+    step_x, step_y = round(440 * SCALE), round(230 * SCALE)
     layer = Image.new('RGBA', (img.width * 2, img.height * 2), (0, 0, 0, 0))
-    for row, y in enumerate(range(0, layer.height - STAMP.height, 230)):
-        for x in range((row % 2) * 220, layer.width - STAMP.width, 440):
-            layer.alpha_composite(STAMP, (x, y))
+    for row, y in enumerate(range(0, layer.height - mark.height, step_y)):
+        for x in range((row % 2) * (step_x // 2), layer.width - mark.width, step_x):
+            layer.alpha_composite(mark, (x, y))
     layer = layer.rotate(32, resample=Image.BICUBIC)
     left, top = (layer.width - img.width) // 2, (layer.height - img.height) // 2
     layer = layer.crop((left, top, left + img.width, top + img.height))
@@ -53,19 +69,14 @@ def watermark(img):
 
 for book_id, rel in BOOKS.items():
     doc = pymupdf.open(SRC / rel)
-    total = len(doc)
-    # cover, contents page, then one random page from each quarter of the book body
-    rnd = random.Random(book_id)
-    body = range(4, int(total * 0.8))
-    step = len(body) // 4
-    picks = [0, 2] + [rnd.choice(body[i * step:(i + 1) * step]) for i in range(4)]
-    picks = [SWAP.get(book_id, {}).get(p + 1, p + 1) - 1 for p in picks]
     folder = OUT / book_id
     folder.mkdir(parents=True, exist_ok=True)
-    for n, index in enumerate(picks, 1):
-        page = doc[index]
+    for n, number in enumerate(PICKS[book_id], 1):
+        page = doc[number - 1]
         zoom = WIDTH / page.rect.width
         pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))
-        img = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
-        watermark(img).save(folder / f'{n}.webp', 'WEBP', quality=72, method=6)
-    print(book_id, total, 'pages; samples:', [p + 1 for p in picks])
+        img = watermark(Image.frombytes('RGB', (pix.width, pix.height), pix.samples))
+        img.save(folder / f'{n}.webp', 'WEBP', quality=62, method=6)
+        img.resize((THUMB, round(THUMB * img.height / img.width)), Image.LANCZOS).save(
+            folder / f't{n}.webp', 'WEBP', quality=70, method=6)
+    print(book_id, len(doc), 'pages; samples:', PICKS[book_id])
