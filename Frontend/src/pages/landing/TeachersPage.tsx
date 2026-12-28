@@ -10,8 +10,6 @@ import { GRADES, findGrade } from '../../data/grades';
 // A booklet's free-text Term ("الترم الأول" / "الترم الثاني"); anything else is shown in both terms.
 const termOf = (v?: string | null): 1 | 2 | null => (!v ? null : v.includes('الثاني') || v.includes('2') ? 2 : v.includes('الأول') || v.includes('1') ? 1 : null);
 
-const fmt = (n: number) => `${n.toLocaleString('en-US')} جنيه`;
-
 export default function TeachersPage() {
   const { data: booklets, isLoading, isError } = useQuery({
     queryKey: ['teacher-booklets'],
@@ -60,7 +58,7 @@ export default function TeachersPage() {
         )}
         <h1 className="mt-3 text-3xl font-black text-slate-900 dark:text-white sm:text-4xl">مذكرات جاهزة للمدرسين</h1>
         <p className="mt-2 max-w-2xl text-base leading-8 text-slate-700 dark:text-slate-300">
-          شاهد عينات من كل مذكرة، واعرف الأسعار وعروض الكميات.
+          شاهد عينات من كل مذكرة، واسأل عن السعر على واتساب.
         </p>
       </header>
 
@@ -152,11 +150,7 @@ export default function TeachersPage() {
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     {[findGrade(b.gradeLevel)?.label ?? b.gradeLevel, b.term].filter(Boolean).join(' · ')}
                   </p>
-                  <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-base font-extrabold text-teal-800 dark:text-teal-300">
-                    {b.studentPrice != null && b.studentPrice > 0 && <span>طالب: {fmt(b.studentPrice)}</span>}
-                    {b.teacherPrice != null && b.teacherPrice > 0 && <span>مدرس: {fmt(b.teacherPrice)}</span>}
-                    {!(b.studentPrice && b.studentPrice > 0) && !(b.teacherPrice && b.teacherPrice > 0) && <span>اسأل عن السعر</span>}
-                  </p>
+                  <p className="mt-auto pt-3 text-base font-extrabold text-teal-800 dark:text-teal-300">اسأل عن السعر</p>
                 </div>
               </Link>
             </li>
