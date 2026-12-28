@@ -76,6 +76,11 @@ public static class SpaSeo
                     "مراجعات نهائية بالشرح والأسئلة والنماذج من رابعة ابتدائي لأولى ثانوي، ملف PDF جاهز للطباعة والمذاكرة. اطلب نسختك على واتساب.",
                     Site + "/final-reviews/og.jpg");
 
+        if (path.Equals("/teacher-samples", StringComparison.OrdinalIgnoreCase))
+            return ("عينات مذكرات المستكشف للمدرسين",
+                    "صفحات من جوه مذكرات الترم الثاني من رابعة ابتدائي لتانية ثانوي، عربي ولغات. شوف العينات وكلمنا على واتساب.",
+                    Site + "/teacher-samples/og.jpg");
+
         if (Pages.TryGetValue(path, out var page)) return (page.Title, page.Desc, null);
 
         var parts = path.Trim('/').Split('/');

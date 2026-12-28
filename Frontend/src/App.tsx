@@ -29,6 +29,7 @@ const ServicesPage = lazy(() => import('./pages/landing/ServicesPage'));
 const TofasExamPage = lazy(() => import('./pages/TofasExamPage'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 const FinalReviewsPage = lazy(() => import('./pages/FinalReviewsPage'));
+const TeacherSamplesPage = lazy(() => import('./pages/TeacherSamplesPage'));
 const TeachersPage = lazy(() => import('./pages/landing/TeachersPage'));
 const TeacherBookletPage = lazy(() => import('./pages/landing/TeacherBookletPage'));
 const TeachersInteractivePage = lazy(() => import('./pages/landing/TeachersInteractivePage'));
@@ -142,6 +143,7 @@ export default function App() {
             <Route path="/tofas-exam" element={<TofasExamPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/final-reviews" element={<FinalReviewsPage />} />
+            <Route path="/teacher-samples" element={<TeacherSamplesPage />} />
             <Route path="/services" element={<ServicesPage />} />
 
             <Route path="/reviews" element={<ReviewsStagesPage />} />
