@@ -2,6 +2,8 @@
 # Re-run after a booklet is updated:  python -X utf8 tools/make_teacher_samples.py
 from pathlib import Path
 
+import sys
+
 import pymupdf
 from PIL import Image
 
@@ -30,7 +32,7 @@ PICKS = {
     'prim6-en': [1, 3, 5, 9, 127, 139],
     'prep1-ar': [1, 2, 4, 45, 12, 14],
     'prep2-ar': [1, 2, 4, 7, 9, 101],
-    'sec1-ar': [1, 2, 3, 8, 23, 55],
+    'sec1-ar': [1, 2, 3, 7, 21, 48],
     'sec1-en': [1, 2, 3, 8, 23, 55],
     'sec2-ar': [1, 2, 4, 15, 47, 157],
     'sec2-en': [1, 2, 4, 15, 48, 169],
@@ -67,7 +69,8 @@ def watermark(img):
     return Image.alpha_composite(img.convert('RGBA'), layer).convert('RGB')
 
 
-for book_id, rel in BOOKS.items():
+# pass booklet ids to rebuild only those
+for book_id, rel in ((i, BOOKS[i]) for i in (sys.argv[1:] or BOOKS)):
     doc = pymupdf.open(SRC / rel)
     folder = OUT / book_id
     folder.mkdir(parents=True, exist_ok=True)

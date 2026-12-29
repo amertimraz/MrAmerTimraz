@@ -23,25 +23,26 @@ const BOOKLETS: Booklet[] = [
   { id: 'prim6-en', stage: 'prim', lang: 'en', grade: 'الصف السادس الابتدائي', subject: 'ICT', pages: 146 },
   { id: 'prep1-ar', stage: 'prep', lang: 'ar', grade: 'الصف الأول الإعدادي', subject: CS, pages: 64 },
   { id: 'prep2-ar', stage: 'prep', lang: 'ar', grade: 'الصف الثاني الإعدادي', subject: CS, pages: 102 },
-  { id: 'sec1-ar', stage: 'sec', lang: 'ar', grade: 'الصف الأول الثانوي', subject: AI, pages: 124 },
+  { id: 'sec1-ar', stage: 'sec', lang: 'ar', grade: 'الصف الأول الثانوي', subject: AI, pages: 108 },
   { id: 'sec1-en', stage: 'sec', lang: 'en', grade: 'الصف الأول الثانوي', subject: 'Programming & AI', pages: 124 },
   { id: 'sec2-ar', stage: 'sec', lang: 'ar', grade: 'الصف الثاني الثانوي', subject: AI, pages: 164 },
   { id: 'sec2-en', stage: 'sec', lang: 'en', grade: 'الصف الثاني الثانوي', subject: 'Programming & AI', pages: 176 },
 ];
 
 const SAMPLES = 6;
-const VERSION = 2; // bump when the images are rebuilt, so browsers drop the cached ones
+const VERSION = 3; // bump when the images are rebuilt, so browsers drop the cached ones
 const img = (id: string, n: number) => `/teacher-samples/${id}/${n}.webp?v=${VERSION}`;
 const thumb = (id: string, n: number) => `/teacher-samples/${id}/t${n}.webp?v=${VERSION}`;
 
 const PRIM = ['12 درس بشرح مبسط', 'أسئلة بعد كل درس', '16 اختبار على الوحدات والشهور', 'مراجعة ومصطلحات', '10 اختبارات شاملة', 'نماذج الإجابة'];
 const SEC1 = ['4 وحدات - 20 درس', 'شرح مبسط بالصور', 'جداول مقارنة وقاموس لكل وحدة', 'أكثر من 1000 سؤال', '22 اختبار ومراجعة'];
+const SEC1_AR = ['4 وحدات - 20 درس', 'شرح مبسط بالصور', 'جداول مقارنة وقاموس لكل وحدة', 'أكثر من 1000 سؤال', '25 اختبار وامتحان شامل'];
 const SEC2 = ['شرح وتدريبات على كل درس', 'أسئلة الكتاب المدرسي', 'اختبارات على الوحدات', 'اختبارات شاملة', 'نماذج الإجابة'];
 const INSIDE: Record<string, string[]> = {
   'prim4-ar': PRIM, 'prim5-ar': PRIM, 'prim5-en': PRIM, 'prim6-ar': PRIM, 'prim6-en': PRIM,
   'prep1-ar': ['7 دروس بشرح مبسط', 'أسئلة الكتاب المدرسي', 'أسئلة على كل درس', 'اختبار عام على كل درس'],
   'prep2-ar': ['12 درس بشرح مبسط', 'أكثر من 600 سؤال', 'أسئلة الكتاب المدرسي', '14 اختبار عام', 'نماذج الإجابة'],
-  'sec1-ar': SEC1, 'sec1-en': SEC1, 'sec2-ar': SEC2, 'sec2-en': SEC2,
+  'sec1-ar': SEC1_AR, 'sec1-en': SEC1, 'sec2-ar': SEC2, 'sec2-en': SEC2,
 };
 
 const DEFAULT_LABELS = ['الغلاف', 'الفهرس', 'صفحة شرح', 'أسئلة', 'اختبار', 'نموذج الإجابة'];
