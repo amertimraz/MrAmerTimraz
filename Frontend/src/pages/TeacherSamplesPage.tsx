@@ -29,6 +29,12 @@ const BOOKLETS: Booklet[] = [
   { id: 'sec2-en', stage: 'sec', lang: 'en', grade: 'الصف الثاني الثانوي', subject: 'Programming & AI', pages: 176 },
 ];
 
+// Teacher-version price in EGP, per booklet. Language-school (en) editions cost more.
+const price = (b: Booklet) => {
+  const base = b.stage === 'prim' ? 200 : b.stage === 'prep' ? 250 : b.id.startsWith('sec1') ? 400 : 500;
+  return b.lang === 'ar' ? base : base + (b.stage === 'sec' ? 100 : 50);
+};
+
 const SAMPLES = 6;
 const VERSION = 3; // bump when the images are rebuilt, so browsers drop the cached ones
 const img = (id: string, n: number) => `/teacher-samples/${id}/${n}.webp?v=${VERSION}`;
@@ -66,7 +72,7 @@ const langLabel = (l: Lang) => (l === 'ar' ? 'عربي' : 'لغات');
 
 const order = (b: Booklet) =>
   window.open(
-    waLink(`أهلاً أستاذ عامر، أنا مدرس ومهتم بمذكرة الترم الثاني: ${b.grade} (${langLabel(b.lang)}) - ${b.subject}. ممكن تفاصيل السعر وطريقة الطلب؟`),
+    waLink(`أهلاً أستاذ عامر، أنا مدرس ومهتم بمذكرة الترم الثاني: ${b.grade} (${langLabel(b.lang)}) - ${b.subject}، نسخة المدرس بسعر ${price(b)} جنيه. ممكن تفاصيل طريقة الطلب؟`),
     '_blank', 'noopener',
   );
 
@@ -137,7 +143,7 @@ function Viewer({ booklet, start, onClose }: { booklet: Booklet; start: number; 
       </div>
       <button onClick={() => order(booklet)}
               className="mx-auto mt-2 flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 font-black">
-        <MessageCircle size={20} /> اسأل عن السعر على واتساب
+        <MessageCircle size={20} /> اطلب بـ {price(booklet)} جنيه على واتساب
       </button>
     </div>
   );
@@ -192,10 +198,11 @@ export default function TeacherSamplesPage() {
         </Link>
 
         <header className="text-center mb-6">
-          <p className="inline-block bg-orange-500/15 text-orange-300 border border-orange-400/30 rounded-full px-4 py-1 text-sm font-bold mb-4">
-            للمدرسين · الفصل الدراسي الثاني 2026-2027
+          <p className="inline-block rounded-full border-2 border-orange-300 bg-orange-500 px-5 py-1.5 text-base font-black text-slate-950 mb-4">
+            صفحة خاصة بالمدرسين
           </p>
           <h1 className="text-3xl sm:text-4xl font-black leading-tight">مذكرات المستكشف</h1>
+          <p className="mt-2 text-sm font-bold text-orange-300">الفصل الدراسي الثاني 2026-2027</p>
           <p className="text-gray-300 mt-3 text-sm sm:text-base">شوف صفحات من جوه كل مذكرة، ولو عجبتك كلمنا على واتساب.</p>
           <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm font-bold leading-7 text-amber-100">
             نسخة المدرس: ملف PDF مخصص ببياناتك (اسمك ورقمك واسم المدرسة أو السنتر).
@@ -238,6 +245,10 @@ export default function TeacherSamplesPage() {
                 </ul>
 
                 <div className="mt-auto pt-4">
+                <p className="mb-3 flex items-baseline justify-between gap-2 rounded-xl border border-orange-400/30 bg-orange-500/10 px-3 py-2">
+                  <span className="text-sm font-bold text-gray-300">سعر نسخة المدرس</span>
+                  <span className="text-xl font-black text-orange-300">{price(b)} جنيه</span>
+                </p>
                 <div className="grid grid-cols-5 gap-1.5">
                   {Array.from({ length: SAMPLES - 1 }, (_, i) => i + 2).map(n => (
                     <button key={n} onClick={() => openViewer(b, n)} aria-label={label(b.id, n)}
@@ -255,7 +266,7 @@ export default function TeacherSamplesPage() {
                   </button>
                   <button onClick={() => order(b)}
                           className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[.98] transition px-4 py-3 font-black shadow-lg shadow-emerald-900/40">
-                    <MessageCircle size={20} /> اسأل عن السعر على واتساب
+                    <MessageCircle size={20} /> اطلب على واتساب
                   </button>
                 </div>
               </div>
