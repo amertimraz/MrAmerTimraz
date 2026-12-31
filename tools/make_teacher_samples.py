@@ -37,16 +37,23 @@ PICKS = {
     'sec2-ar': [1, 2, 4, 15, 47, 157],
     'sec2-en': [1, 2, 4, 15, 48, 169],
 }
+# Badges that promise something teachers do not get, as (booklet, page): box in page fractions.
+ERASE = {
+    ('prim6-ar', 1): (0.04, 0.565, 0.345, 0.775),  # "homework notebook as a gift" (Amer's own students only)
+}
+FONTS = Path(__file__).resolve().parent / 'fonts'
 WIDTH = 1300  # sharp enough to zoom into on a phone
 THUMB = 240
 SCALE = WIDTH / 760  # the watermark was tuned at 760px
 
 
 def stamp():
-    """The watermark text, shaped by MuPDF (handles Arabic without extra libraries)."""
-    page = pymupdf.open().new_page(width=440, height=70)
-    page.insert_htmlbox(page.rect, '<div dir="rtl" style="font-size:34px;font-weight:bold;color:#1e285a;'
-                                   'text-align:center">عينة • أ/ عامر تمراز</div>')
+    """The watermark text in Cairo, shaped by MuPDF (handles Arabic without extra libraries)."""
+    page = pymupdf.open().new_page(width=440, height=80)
+    page.insert_htmlbox(page.rect, '<div dir="rtl" style="font-family:Cairo;font-size:32px;color:#1e285a;'
+                                   'text-align:center">عينة • أ/ عامر تمراز</div>',
+                        css='@font-face {font-family: Cairo; src: url(Cairo-800.ttf);}',
+                        archive=pymupdf.Archive(str(FONTS)))
     pix = page.get_pixmap(alpha=True)
     img = Image.frombytes('RGBA', (pix.width, pix.height), pix.samples)
     img.putalpha(img.getchannel('A').point(lambda v: v * 46 // 255))
@@ -76,9 +83,16 @@ for book_id, rel in ((i, BOOKS[i]) for i in (sys.argv[1:] or BOOKS)):
     folder.mkdir(parents=True, exist_ok=True)
     for n, number in enumerate(PICKS[book_id], 1):
         page = doc[number - 1]
+        if (book_id, number) in ERASE:
+            x0, y0, x1, y1 = ERASE[book_id, number]
+            w, h = page.rect.width, page.rect.height
+            page.add_redact_annot(pymupdf.Rect(x0 * w, y0 * h, x1 * w, y1 * h), fill=False)
+            page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                                  graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)
         zoom = WIDTH / page.rect.width
         pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))
-        img = watermark(Image.frombytes('RGB', (pix.width, pix.height), pix.samples))
+        clean = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+        img = watermark(clean)
         img.save(folder / f'{n}.webp', 'WEBP', quality=62, method=6)
         img.resize((THUMB, round(THUMB * img.height / img.width)), Image.LANCZOS).save(
             folder / f't{n}.webp', 'WEBP', quality=70, method=6)

@@ -9,7 +9,7 @@ import { waLink } from '../data/contact';
 // must match LABELS below, and INSIDE must match what the booklets really contain.
 type Stage = 'prim' | 'prep' | 'sec';
 type Lang = 'ar' | 'en';
-interface Booklet { id: string; stage: Stage; lang: Lang; grade: string; subject: string; pages: number; gift?: string }
+interface Booklet { id: string; stage: Stage; lang: Lang; grade: string; subject: string; pages: number }
 
 const ICT = 'تكنولوجيا المعلومات والاتصالات';
 const CS = 'الكمبيوتر وتكنولوجيا المعلومات والاتصالات';
@@ -19,11 +19,11 @@ const BOOKLETS: Booklet[] = [
   { id: 'prim4-ar', stage: 'prim', lang: 'ar', grade: 'الصف الرابع الابتدائي', subject: ICT, pages: 122 },
   { id: 'prim5-ar', stage: 'prim', lang: 'ar', grade: 'الصف الخامس الابتدائي', subject: ICT, pages: 122 },
   { id: 'prim5-en', stage: 'prim', lang: 'en', grade: 'الصف الخامس الابتدائي', subject: 'ICT', pages: 146 },
-  { id: 'prim6-ar', stage: 'prim', lang: 'ar', grade: 'الصف السادس الابتدائي', subject: ICT, pages: 122, gift: 'معاها كراسة واجب هدية' },
+  { id: 'prim6-ar', stage: 'prim', lang: 'ar', grade: 'الصف السادس الابتدائي', subject: ICT, pages: 122 },
   { id: 'prim6-en', stage: 'prim', lang: 'en', grade: 'الصف السادس الابتدائي', subject: 'ICT', pages: 146 },
   { id: 'prep1-ar', stage: 'prep', lang: 'ar', grade: 'الصف الأول الإعدادي', subject: CS, pages: 64 },
   { id: 'prep2-ar', stage: 'prep', lang: 'ar', grade: 'الصف الثاني الإعدادي', subject: CS, pages: 102 },
-  { id: 'sec1-ar', stage: 'sec', lang: 'ar', grade: 'الصف الأول الثانوي', subject: AI, pages: 108 },
+  { id: 'sec1-ar', stage: 'sec', lang: 'ar', grade: 'الصف الأول الثانوي', subject: AI, pages: 120 },
   { id: 'sec1-en', stage: 'sec', lang: 'en', grade: 'الصف الأول الثانوي', subject: 'Programming & AI', pages: 124 },
   { id: 'sec2-ar', stage: 'sec', lang: 'ar', grade: 'الصف الثاني الثانوي', subject: AI, pages: 164 },
   { id: 'sec2-en', stage: 'sec', lang: 'en', grade: 'الصف الثاني الثانوي', subject: 'Programming & AI', pages: 176 },
@@ -36,19 +36,18 @@ const price = (b: Booklet) => {
 };
 
 const SAMPLES = 6;
-const VERSION = 3; // bump when the images are rebuilt, so browsers drop the cached ones
+const VERSION = 4; // bump when the images are rebuilt, so browsers drop the cached ones
 const img = (id: string, n: number) => `/teacher-samples/${id}/${n}.webp?v=${VERSION}`;
 const thumb = (id: string, n: number) => `/teacher-samples/${id}/t${n}.webp?v=${VERSION}`;
 
 const PRIM = ['12 درس بشرح مبسط', 'أسئلة بعد كل درس', '16 اختبار على الوحدات والشهور', 'مراجعة ومصطلحات', '10 اختبارات شاملة', 'نماذج الإجابة'];
-const SEC1 = ['4 وحدات - 20 درس', 'شرح مبسط بالصور', 'جداول مقارنة وقاموس لكل وحدة', 'أكثر من 1000 سؤال', '22 اختبار ومراجعة'];
-const SEC1_AR = ['4 وحدات - 20 درس', 'شرح مبسط بالصور', 'جداول مقارنة وقاموس لكل وحدة', 'أكثر من 1000 سؤال', '25 اختبار وامتحان شامل'];
+const SEC1 = ['4 وحدات - 20 درس', 'شرح مبسط بالصور', 'جداول مقارنة وقاموس لكل وحدة', 'أكثر من 1000 سؤال', '25 اختبار وامتحان شامل', 'نماذج الإجابة'];
 const SEC2 = ['شرح وتدريبات على كل درس', 'أسئلة الكتاب المدرسي', 'اختبارات على الوحدات', 'اختبارات شاملة', 'نماذج الإجابة'];
 const INSIDE: Record<string, string[]> = {
   'prim4-ar': PRIM, 'prim5-ar': PRIM, 'prim5-en': PRIM, 'prim6-ar': PRIM, 'prim6-en': PRIM,
   'prep1-ar': ['7 دروس بشرح مبسط', 'أسئلة الكتاب المدرسي', 'أسئلة على كل درس', 'اختبار عام على كل درس'],
   'prep2-ar': ['12 درس بشرح مبسط', 'أكثر من 600 سؤال', 'أسئلة الكتاب المدرسي', '14 اختبار عام', 'نماذج الإجابة'],
-  'sec1-ar': SEC1_AR, 'sec1-en': SEC1, 'sec2-ar': SEC2, 'sec2-en': SEC2,
+  'sec1-ar': SEC1, 'sec1-en': SEC1, 'sec2-ar': SEC2, 'sec2-en': SEC2,
 };
 
 const DEFAULT_LABELS = ['الغلاف', 'الفهرس', 'صفحة شرح', 'أسئلة', 'اختبار', 'نموذج الإجابة'];
@@ -61,12 +60,19 @@ const label = (id: string, n: number) => (LABELS[id] ?? DEFAULT_LABELS)[n - 1];
 
 const BG = 'radial-gradient(circle at 50% -10%, #1e3a5f 0%, #0b1120 55%, #060a14 100%)';
 
-const STAGES: { key: 'all' | Stage; label: string }[] = [
-  { key: 'all', label: 'الكل' }, { key: 'prim', label: 'ابتدائي' }, { key: 'prep', label: 'إعدادي' }, { key: 'sec', label: 'ثانوي' },
+const STAGES: { key: Stage; label: string; title: string }[] = [
+  { key: 'prim', label: 'ابتدائي', title: 'المرحلة الابتدائية' },
+  { key: 'prep', label: 'إعدادي', title: 'المرحلة الإعدادية' },
+  { key: 'sec', label: 'ثانوي', title: 'المرحلة الثانوية' },
 ];
-const LANGS: { key: 'all' | Lang; label: string }[] = [
-  { key: 'all', label: 'عربي ولغات' }, { key: 'ar', label: 'عربي' }, { key: 'en', label: 'لغات' },
-];
+const LANGS: { key: Lang; label: string }[] = [{ key: 'ar', label: 'عربي' }, { key: 'en', label: 'لغات' }];
+// "الصف الأول الإعدادي" -> "الأول الإعدادي"
+const shortGrade = (grade: string) => grade.replace('الصف ', '');
+
+const jumpTo = (id: string) => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+};
 
 const langLabel = (l: Lang) => (l === 'ar' ? 'عربي' : 'لغات');
 
@@ -134,7 +140,7 @@ function Viewer({ booklet, start, onClose }: { booklet: Booklet; start: number; 
              onClick={() => setZoom(z => !z)} onContextMenu={e => e.preventDefault()}
              className={`rounded-lg select-none ${zoom
                ? 'w-[260%] sm:w-[1100px] max-w-none h-auto self-start m-auto cursor-zoom-out'
-               : 'max-h-full max-w-full object-contain cursor-zoom-in'}`} />
+               : 'max-h-full max-w-full h-auto w-auto object-contain cursor-zoom-in'}`} />
       </div>
       <div className="flex items-center justify-center gap-4">
         <button onClick={() => go(-1)} aria-label="الصفحة السابقة" className={round}><ChevronRight size={22} /></button>
@@ -149,9 +155,61 @@ function Viewer({ booklet, start, onClose }: { booklet: Booklet; start: number; 
   );
 }
 
+function BookletCard({ b, onView }: { b: Booklet; onView: (b: Booklet, page: number) => void }) {
+  return (
+    <article id={`book-${b.id}`} className="flex scroll-mt-20 flex-col gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4">
+      <div className="flex gap-3">
+        <button onClick={() => onView(b, 1)} aria-label={`غلاف مذكرة ${b.grade} ${langLabel(b.lang)}`} className="w-28 shrink-0 self-start">
+          <img src={img(b.id, 1)} alt="" width={760} height={1075} loading="lazy"
+                  className="w-full h-auto aspect-[760/1075] object-cover rounded-xl shadow-lg shadow-black/50" />
+        </button>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h4 className="text-lg font-black leading-snug">{shortGrade(b.grade)}</h4>
+          <p className="mt-0.5 text-xs font-bold leading-5 text-gray-300">{b.subject}</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold">{langLabel(b.lang)}</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold">{b.pages} صفحة</span>
+          </div>
+          <p className="mt-auto pt-2">
+            <span className="block text-xs font-bold text-gray-400">سعر نسخة المدرس</span>
+            <span className="inline-flex items-baseline gap-1.5 rounded-xl bg-orange-500 px-3 py-1 text-slate-950">
+              <span className="text-3xl font-black leading-none tabular-nums">{price(b)}</span>
+              <span className="text-sm font-black">جنيه</span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <ul aria-label="محتوى المذكرة" className="space-y-1 text-sm text-gray-300">
+        {INSIDE[b.id].map(item => (
+          <li key={item} className="flex items-center gap-2"><Check size={14} aria-hidden className="shrink-0 text-emerald-400" /> {item}</li>
+        ))}
+      </ul>
+
+      <div className="mt-auto grid grid-cols-5 gap-1.5">
+        {Array.from({ length: SAMPLES - 1 }, (_, i) => i + 2).map(n => (
+          <button key={n} onClick={() => onView(b, n)} aria-label={label(b.id, n)}
+                  className="rounded-md overflow-hidden border border-white/15 hover:border-orange-400">
+            <img src={thumb(b.id, n)} alt="" width={240} height={340} loading="lazy" className="w-full aspect-[760/1075] object-cover" />
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button onClick={() => onView(b, 3)}
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 font-black hover:bg-white/15">
+          <Eye size={18} aria-hidden /> العينات
+        </button>
+        <button onClick={() => order(b)}
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3 font-black text-slate-950 hover:bg-emerald-400 active:scale-[.98] transition">
+          <MessageCircle size={18} aria-hidden /> اطلبها
+        </button>
+      </div>
+    </article>
+  );
+}
+
 export default function TeacherSamplesPage() {
-  const [stage, setStage] = useState<'all' | Stage>('all');
-  const [lang, setLang] = useState<'all' | Lang>('all');
   const [open, setOpen] = useState<{ booklet: Booklet; page: number } | null>(null);
 
   // The viewer gets its own history entry, so the phone's back button closes it and stays on the page.
@@ -186,10 +244,6 @@ export default function TeacherSamplesPage() {
     return () => { document.title = prev; };
   }, []);
 
-  const shown = BOOKLETS.filter(b => (stage === 'all' || b.stage === stage) && (lang === 'all' || b.lang === lang));
-  const chip = (on: boolean) =>
-    `px-5 py-2 rounded-full font-bold border transition ${on ? 'bg-orange-500 border-orange-400 text-white' : 'bg-white/5 border-white/15 text-gray-300 hover:bg-white/10'}`;
-
   return (
     <div dir="rtl" className="min-h-screen text-white" style={{ background: BG }}>
       <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
@@ -197,82 +251,42 @@ export default function TeacherSamplesPage() {
           <ArrowRight size={18} aria-hidden /> صفحة المدرسين
         </Link>
 
-        <header className="text-center mb-6">
-          <p className="inline-block rounded-full border-2 border-orange-300 bg-orange-500 px-5 py-1.5 text-base font-black text-slate-950 mb-4">
+        <header className="mb-6 text-center">
+          <p className="mb-4 inline-block rounded-full border-2 border-orange-300 bg-orange-500 px-5 py-1.5 text-base font-black text-slate-950">
             صفحة خاصة بالمدرسين
           </p>
-          <h1 className="text-3xl sm:text-4xl font-black leading-tight">مذكرات المستكشف</h1>
+          <h1 className="text-4xl font-black leading-tight sm:text-5xl">مذكرات المستكشف</h1>
           <p className="mt-2 text-sm font-bold text-orange-300">الفصل الدراسي الثاني 2026-2027</p>
-          <p className="text-gray-300 mt-3 text-sm sm:text-base">شوف صفحات من جوه كل مذكرة، ولو عجبتك كلمنا على واتساب.</p>
-          <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm font-bold leading-7 text-amber-100">
-            نسخة المدرس: ملف PDF مخصص ببياناتك (اسمك ورقمك واسم المدرسة أو السنتر).
-          </p>
         </header>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-3" role="group" aria-label="المرحلة الدراسية">
+        <nav aria-label="المراحل" className="sticky top-0 z-20 -mx-4 mt-6 flex justify-center gap-2 border-b border-white/10 bg-[#0b1120]/95 px-4 py-2 backdrop-blur">
           {STAGES.map(t => (
-            <button key={t.key} aria-pressed={stage === t.key} onClick={() => setStage(t.key)} className={chip(stage === t.key)}>{t.label}</button>
+            <button key={t.key} onClick={() => jumpTo(`stage-${t.key}`)}
+                    className="min-h-11 rounded-full border border-white/15 bg-white/5 px-5 font-black hover:border-orange-400 hover:bg-orange-500/20">
+              {t.label}
+            </button>
           ))}
-        </div>
-        <div className="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label="لغة الدراسة">
-          {LANGS.map(t => (
-            <button key={t.key} aria-pressed={lang === t.key} onClick={() => setLang(t.key)} className={chip(lang === t.key)}>{t.label}</button>
-          ))}
-        </div>
+        </nav>
 
-        {shown.length === 0 && <p className="text-center text-gray-300 font-bold py-10">مفيش مذكرة بالاختيار ده.</p>}
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {shown.map(b => (
-            <article key={b.id} className="flex flex-col bg-white/[0.04] border border-white/10 rounded-3xl overflow-hidden hover:border-orange-400/40 transition">
-              <button onClick={() => openViewer(b, 1)} aria-label={`غلاف مذكرة ${b.grade} ${langLabel(b.lang)}`} className="bg-black/20 p-4">
-                <img src={img(b.id, 1)} alt="" width={760} height={1075} loading="lazy"
-                     className="w-full max-w-[250px] mx-auto aspect-[760/1075] object-contain rounded-xl shadow-xl shadow-black/50" />
-              </button>
-              <div className="flex flex-col flex-1 p-4">
-                <h2 className="text-xl font-black">{b.grade}</h2>
-                <p className="text-orange-300 text-sm font-bold">{b.subject}</p>
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  <span className="bg-white/10 rounded-full px-2.5 py-0.5 text-xs font-bold">{langLabel(b.lang)}</span>
-                  <span className="bg-white/10 rounded-full px-2.5 py-0.5 text-xs font-bold">{b.pages} صفحة</span>
-                  {b.gift && <span className="bg-amber-500/20 text-amber-200 rounded-full px-2.5 py-0.5 text-xs font-bold">{b.gift}</span>}
+        {STAGES.map(stage => (
+          <section key={stage.key} id={`stage-${stage.key}`} aria-labelledby={`title-${stage.key}`} className="scroll-mt-16 pt-8">
+            <h2 id={`title-${stage.key}`} className="border-r-8 border-orange-500 pr-3 text-2xl font-black">{stage.title}</h2>
+            {LANGS.map(l => {
+              const books = BOOKLETS.filter(b => b.stage === stage.key && b.lang === l.key);
+              if (books.length === 0) return null;
+              return (
+                <div key={l.key} className="mt-5">
+                  <h3 className="mb-3 flex items-center gap-3 text-base font-black text-orange-300">
+                    {l.label} <span aria-hidden className="h-px flex-1 bg-white/15" />
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {books.map(b => <BookletCard key={b.id} b={b} onView={openViewer} />)}
+                  </div>
                 </div>
-
-                <ul aria-label="محتوى المذكرة" className="mt-3 space-y-1 text-sm text-gray-300">
-                  {INSIDE[b.id].map(item => (
-                    <li key={item} className="flex items-center gap-2"><Check size={14} aria-hidden className="shrink-0 text-emerald-400" /> {item}</li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-4">
-                <p className="mb-3 flex items-baseline justify-between gap-2 rounded-xl border border-orange-400/30 bg-orange-500/10 px-3 py-2">
-                  <span className="text-sm font-bold text-gray-300">سعر نسخة المدرس</span>
-                  <span className="text-xl font-black text-orange-300">{price(b)} جنيه</span>
-                </p>
-                <div className="grid grid-cols-5 gap-1.5">
-                  {Array.from({ length: SAMPLES - 1 }, (_, i) => i + 2).map(n => (
-                    <button key={n} onClick={() => openViewer(b, n)} aria-label={label(b.id, n)}
-                            className="rounded-md overflow-hidden border border-white/15 hover:border-orange-400">
-                      <img src={thumb(b.id, n)} alt="" width={240} height={340} loading="lazy" className="w-full aspect-[760/1075] object-cover" />
-                    </button>
-                  ))}
-                </div>
-                </div>
-
-                <div className="pt-4 space-y-2">
-                  <button onClick={() => openViewer(b, 3)}
-                          className="w-full flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 font-black">
-                    <Eye size={18} /> شوف العينات
-                  </button>
-                  <button onClick={() => order(b)}
-                          className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[.98] transition px-4 py-3 font-black shadow-lg shadow-emerald-900/40">
-                    <MessageCircle size={20} /> اطلب على واتساب
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              );
+            })}
+          </section>
+        ))}
 
         <Link to="/teachers/interactive"
               className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-orange-400/30 bg-orange-500/10 p-5 hover:bg-orange-500/15">
